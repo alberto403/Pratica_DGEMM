@@ -1,0 +1,8 @@
+﻿Assembly (x86-64, sintaxe AT&T) gerado com GCC 16.2.0 (MSYS2 UCRT64) a partir dos
+arquivos dgemm_*.c, com as mesmas flags do pipeline_dgemm2.ps1:
+
+  dgemm_naive_O0..O3.s   gcc -std=c11 -O0|-O1|-O2|-O3 -S dgemm_naive.c
+  dgemm_naive_isa_O3.s   gcc -std=c11 -O3 -mavx2 -mfma -S dgemm_naive.c
+  dgemm_avx_O3.s         gcc -std=c11 -O3 -mavx2 -mfma -S dgemm_avx.c
+  dgemm_unrolled_O3.s    gcc -std=c11 -O3 -mavx2 -mfma -S dgemm_unrolled.c
+  dgemm_blocked_O3.s     gcc -std=c11 -O3 -mavx2 -mfma -S dgemm_blocked.c
