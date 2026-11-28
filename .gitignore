@@ -1,0 +1,9 @@
+# binarios e artefatos gerados pelo pipeline
+*.exe
+*.obj
+*.o
+matrizes/
+
+# dados e logs de execucao (gerados por pipeline_dgemm2.ps1)
+*.csv
+pipeline_log.txt
