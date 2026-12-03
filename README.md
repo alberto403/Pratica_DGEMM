@@ -104,22 +104,34 @@ tem AVX2+FMA. Todas as versões usam `__m256d` (4 doubles).
 ## Estrutura
 
 ```
-PraticaDGEMM2/
-├── dgemm.h               # interface comum
-├── dgemm_naive.c         # baseline (idêntico ao livro)
-├── dgemm_avx.c           # AVX (256 bits), loads/stores alinhados
-├── dgemm_unrolled.c      # AVX2 + FMA + unrolling (UNROLL=4)
-├── dgemm_blocked.c       # + cache blocking (BLOCKSIZE=64)
-├── dgemm_multicore.c     # + OpenMP (fora do script)
-├── gerar_matrizes.c      # gera matrizes/A_<n>.bin e B_<n>.bin
-├── benchmark.c           # 10 repetições por tamanho, grava tempo + checksum
-├── pipeline_dgemm2.ps1   # script único: faz tudo
-├── precheck_dgemm2.ps1   # pré-checagem (somente leitura) antes de rodar o pipeline
-├── matrizes/             # gerado pelo script
-├── pipeline_log.txt              # saída completa da execução (inclui min/média/mediana/desvio)
-├── resultados_<nome>.csv         # tempos de execução (1 linha por repetição)
-└── tempos_compilacao_<nome>.csv  # tempos de compilação
+Pratica_DGEMM/
+├── codigo/                       # fontes em C e scripts (rodar os scripts de dentro desta pasta)
+│   ├── dgemm.h                   # interface comum
+│   ├── dgemm_naive.c             # baseline (idêntico ao livro)
+│   ├── dgemm_avx.c               # AVX (256 bits), loads/stores alinhados
+│   ├── dgemm_unrolled.c          # AVX2 + FMA + unrolling (UNROLL=4)
+│   ├── dgemm_blocked.c           # + cache blocking (BLOCKSIZE=64)
+│   ├── dgemm_multicore.c         # + OpenMP (fora do script)
+│   ├── gerar_matrizes.c          # gera matrizes/A_<n>.bin e B_<n>.bin
+│   ├── benchmark.c               # 10 repetições por tamanho, grava tempo + checksum
+│   ├── benchmark_n.c, dgemm_bloco.h, dgemm_blocked_bs.c,
+│   │   dgemm_multicore_bs.c, dgemm_final.c   # estudos complementares
+│   ├── pipeline_dgemm2.ps1       # script único: faz tudo
+│   ├── precheck_dgemm2.ps1       # pré-checagem (somente leitura) antes de rodar o pipeline
+│   └── testes_extras.ps1         # estudos complementares
+├── assembly/                     # assembly gerado pelo GCC (.s)
+├── resultados/                   # CSV usados no relatório
+│   ├── resultados_<nome>.csv         # tempos de execução (1 linha por repetição)
+│   ├── tempos_compilacao_<nome>.csv  # tempos de compilação
+│   └── resultados_extra*.csv, resumo_extra*.csv   # estudos complementares
+└── docs/
+    └── README_EXTRAS.md          # roteiro dos estudos complementares
 ```
+
+Ao rodar os scripts, os arquivos gerados (`matrizes/`, `.exe`, `pipeline_log.txt` e os CSV)
+ficam em `codigo/` e não são versionados; os CSV da execução original estão em `resultados/`.
+Para rodar `testes_extras.ps1` sem refazer o pipeline, copie antes
+`resultados/resultados_naive.csv` para `codigo/` (o script lê o checksum de referência dele).
 
 `<nome>` = `naive`, `naive_isa`, `avx`, `unrolled` ou `blocked`.
 
@@ -127,7 +139,7 @@ PraticaDGEMM2/
 
 ```powershell
 $env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH   # se gcc não estiver no PATH
-cd "C:\Users\USER\Desktop\VScode\PraticaDGEMM2"
+cd codigo
 .\pipeline_dgemm2.ps1
 ```
 
@@ -199,7 +211,7 @@ nisso antes de começar.
   $env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # só se der erro de política
   gcc --version
-  cd "C:\Users\USER\Desktop\VScode\PraticaDGEMM2"
+  cd codigo
   ```
 
 ### 2. Energia — o ponto mais crítico
@@ -231,7 +243,7 @@ nisso antes de começar.
 - **Pare o serviço do SQL Server** (`services.msc` → *SQL Server
   (MSSQLSERVER)* → Parar), se não for usar.
 - **McAfee:** pause a varredura em tempo real, ou exclua a pasta
-  `PraticaDGEMM2` do escaneamento (o script cria `.exe` o tempo todo, e o
+  `codigo` do escaneamento (o script cria `.exe` o tempo todo, e o
   antivírus escaneia cada um). Desative também varreduras agendadas para os
   dias da execução.
 - Opcional, mais radical: **Inicialização Limpa** (`msconfig` → Serviços →
@@ -267,7 +279,7 @@ automaticamente na primeira execução).
 
 ### 5. Pasta
 
-- Rode sempre de dentro de `PraticaDGEMM2`.
+- Rode sempre de dentro de `codigo/`.
 - Os `resultados_*.csv` e `tempos_compilacao_*.csv` de uma execução
   anterior **são sobrescritos**. Se quiser guardá-los, copie para outra
   pasta antes.
@@ -280,7 +292,7 @@ automaticamente na primeira execução).
   está salvo.
 - Para acompanhar sem atrapalhar, em **outra** janela do PowerShell:
   ```powershell
-  Get-Content "C:\Users\USER\Desktop\VScode\PraticaDGEMM2\pipeline_log.txt" -Tail 20 -Wait
+  Get-Content "pipeline_log.txt" -Tail 20 -Wait
   ```
 - A coluna `verificacao` dos programas rápidos fica `SEM_REF` até o
   `naive -O0` terminar (horas), porque o checksum de referência vem dele;
@@ -301,7 +313,7 @@ para as threads OpenMP e anularia o paralelismo — medido, ~5× mais lento).
 
 ## Resultados (CSV) e estudos complementares
 
-Os arquivos CSV usados no relatório estão versionados na raiz do repositório:
+Os arquivos CSV usados no relatório estão versionados em `resultados/`:
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -310,7 +322,7 @@ Os arquivos CSV usados no relatório estão versionados na raiz do repositório:
 | `resultados_extra.csv`, `resultados_extra_n64.csv` | estudos complementares: BLOCKSIZE de 16 a 256 e tamanhos próximos de 1024 e 2048 |
 | `resumo_extra.csv`, `resumo_extra_n64.csv` | resumo estatístico dos estudos complementares |
 
-Os estudos complementares usam `testes_extras.ps1` (descrito em `README_EXTRAS.md`),
+Os estudos complementares usam `codigo/testes_extras.ps1` (descrito em `docs/README_EXTRAS.md`),
 o programa de medição `benchmark_n.c` e as variantes `dgemm_bloco.h`, `dgemm_blocked_bs.c`,
 `dgemm_multicore_bs.c` e `dgemm_final.c`. O assembly gerado está em `assembly/`.
 Rodar os scripts de novo sobrescreve esses CSV.

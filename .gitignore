@@ -2,8 +2,9 @@
 *.exe
 *.obj
 *.o
-matrizes/
 
-# log de execucao e arquivo temporario do pipeline (os CSV de resultados ficam versionados)
+# arquivos gerados ao rodar os scripts dentro de codigo/
+# (os CSV da execucao original ficam versionados em resultados/)
+codigo/matrizes/
+codigo/*.csv
 pipeline_log.txt
-resultados_*_tmp.csv
