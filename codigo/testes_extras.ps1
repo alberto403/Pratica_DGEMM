@@ -13,7 +13,13 @@
 #              leva 1-2 min por repeticao). Use -Reps 5 para ~20 min.
 #   multicore  escalabilidade em 1, 2, 4 e 8 threads:
 #              multicore_bs64 (dgemm_multicore_bs.c) e final (dgemm_final.c)
-#   todos      as quatro fases (bs, n64, n1k2k, multicore), nessa ordem (padrao; ~1h10 no total)
+#   threads    escalabilidade COMPLETA so do multicore_bs64 (NAO roda o final): threads 1, 2, 4 e 8,
+#              n = 960, 1984, 4032 e 8000 (-TamThreads). Grava em arquivos PROPRIOS
+#              (resultados_threads.csv / resumo_threads.csv), sem misturar com os da fase
+#              multicore. ~30 min com 10 repeticoes (o n = 8000 e ~90% disso); -Reps 5 ~15 min.
+#              Os n vao em ordem crescente: se parar no meio, 960..4032 ja estao completos.
+#   todos      as quatro fases (bs, n64, n1k2k, multicore), nessa ordem (padrao; ~1h10 no total;
+#              NAO inclui a fase threads)
 #
 # Programas:
 #   dgemm_blocked_bs.c    blocked com BLOCKSIZE configuravel e n qualquer
@@ -25,6 +31,8 @@
 #   .\testes_extras.ps1                      # todas as fases
 #   .\testes_extras.ps1 -Fase bs             # so o BLOCKSIZE
 #   .\testes_extras.ps1 -Fase n64 -Reps 5
+#   .\testes_extras.ps1 -Fase threads       # multicore_bs64 x 4 contagens de threads x 4 n
+#   .\testes_extras.ps1 -Fase threads -TamThreads 8000 -Threads 4,8   # so 4 x 8 threads em n = 8000 (~9 min)
 #   .\testes_extras.ps1 -TamBS 960,1984      # tamanhos da fase bs (padrao 960,1984,4032)
 #   .\testes_extras.ps1 -Recomecar           # apaga resultados_extra.csv antes
 #
@@ -37,17 +45,20 @@
 # (n <= 2048). Para n maiores com as matrizes dos arquivos (4032, 8000), este script
 # usa o checksum do naive -O0 de resultados_naive.csv, como o pipeline.
 param(
-    [ValidateSet("bs", "n64", "n1k2k", "multicore", "todos")][string]$Fase = "todos",
+    [ValidateSet("bs", "n64", "n1k2k", "multicore", "threads", "todos")][string]$Fase = "todos",
     [int]$Reps = 10,
     [int[]]$TamN64 = @(896, 1024, 1088, 1152),
     [int[]]$TamN1k2k = @(1024, 1088, 2048, 2112),
     [int[]]$TamBS = @(960, 1984, 4032),
     [int[]]$TamMulti = @(1984, 4032),
+    [int[]]$TamThreads = @(960, 1984, 4032, 8000),
     [int[]]$Threads = @(1, 2, 4, 8),
     [switch]$Recomecar
 )
 
-$CSV = "resultados_extra.csv"
+# a fase threads tem arquivos proprios (nao mistura com os da fase multicore)
+$CSV = if ($Fase -eq "threads") { "resultados_threads.csv" } else { "resultados_extra.csv" }
+$ArqResumo = if ($Fase -eq "threads") { "resumo_threads.csv" } else { "resumo_extra.csv" }
 $LOG = "pipeline_log.txt"
 $inv = [System.Globalization.CultureInfo]::InvariantCulture
 $SIMD = @("-mavx2", "-mfma")
@@ -147,6 +158,18 @@ if ($Fase -in "multicore", "todos") {
     }
 }
 
+# ---------------- fase threads: todas as combinacoes threads x n (so multicore_bs64)
+# n e o laco externo (crescente): o n = 8000, o mais demorado, vai por ultimo.
+if ($Fase -eq "threads") {
+    Write-Log "`n=== FASE threads: n = $($TamThreads -join ', ') | threads $($Threads -join ', ') | $Reps repeticoes ===" "Magenta"
+    $exeMC = Build-Variante "dgemm_multicore_bs.c" "multicore_bs64" @("-fopenmp", "-DBLOCKSIZE=64")
+    foreach ($n in ($TamThreads | Sort-Object)) {
+        foreach ($t in $Threads) {
+            if ($exeMC) { Invoke-Variante $exeMC $t @($n) }
+        }
+    }
+}
+
 # ---------------- verificacao de SEM_REF com o naive -O0 do pipeline (n de arquivo)
 if (Test-Path $CSV) {
     $linhas = @(Import-Csv $CSV)
@@ -190,10 +213,10 @@ if (Test-Path $CSV) {
             verificacao = if (@($_.Group | Where-Object { $_.verificacao -eq "DIVERGIU" }).Count) { "DIVERGIU" } elseif (@($_.Group | Where-Object { $_.verificacao -eq "SEM_REF" }).Count) { "SEM_REF" } elseif (@($_.Group | Where-Object { $_.verificacao -eq "CONSISTENTE" }).Count) { "CONSISTENTE" } else { "OK" }
         }
     } | Sort-Object n, variante, threads
-    $resumo | Export-Csv -Path "resumo_extra.csv" -NoTypeInformation -Encoding UTF8
+    $resumo | Export-Csv -Path $ArqResumo -NoTypeInformation -Encoding UTF8
     Write-Log "`n=== RESUMO (mediana de $Reps repeticoes) ===" "Green"
     $resumo | Format-Table -AutoSize | Out-String | ForEach-Object { Write-Host $_; Add-Content -Path $LOG -Value $_ -Encoding UTF8 }
     if (@($resumo | Where-Object { $_.verificacao -eq "DIVERGIU" }).Count) { Write-Log "ATENCAO: ha variantes que DIVERGIRAM da referencia." "Red" }
 }
 [console]::beep(880, 250)
-Write-Log "Concluido. Dados brutos: $CSV | resumo: resumo_extra.csv" "Green"
+Write-Log "Concluido. Dados brutos: $CSV | resumo: $ArqResumo" "Green"
