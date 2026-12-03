@@ -296,3 +296,21 @@ serviço do SQL Server, McAfee e OneDrive.
 `benchmark.c` já eleva a prioridade do processo e prende a execução ao
 núcleo 0 (exceto quando compilado com `-fopenmp`: a afinidade valeria também
 para as threads OpenMP e anularia o paralelismo — medido, ~5× mais lento).
+
+---
+
+## Resultados (CSV) e estudos complementares
+
+Os arquivos CSV usados no relatório estão versionados na raiz do repositório:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `resultados_naive.csv`, `resultados_avx.csv`, `resultados_unrolled.csv`, `resultados_blocked.csv`, `resultados_naive_isa.csv` | uma linha por repetição (n, rep, segundos, gflops, checksum, otimização, rodada, verificação) |
+| `tempos_compilacao_<nome>.csv` | tempos de compilação (`gcc -c`) por nível de otimização |
+| `resultados_extra.csv`, `resultados_extra_n64.csv` | estudos complementares: BLOCKSIZE de 16 a 256 e tamanhos próximos de 1024 e 2048 |
+| `resumo_extra.csv`, `resumo_extra_n64.csv` | resumo estatístico dos estudos complementares |
+
+Os estudos complementares usam `testes_extras.ps1` (descrito em `README_EXTRAS.md`),
+o programa de medição `benchmark_n.c` e as variantes `dgemm_bloco.h`, `dgemm_blocked_bs.c`,
+`dgemm_multicore_bs.c` e `dgemm_final.c`. O assembly gerado está em `assembly/`.
+Rodar os scripts de novo sobrescreve esses CSV.

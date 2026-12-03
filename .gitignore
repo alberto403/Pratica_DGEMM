@@ -4,6 +4,6 @@
 *.o
 matrizes/
 
-# dados e logs de execucao (gerados por pipeline_dgemm2.ps1)
-*.csv
+# log de execucao e arquivo temporario do pipeline (os CSV de resultados ficam versionados)
 pipeline_log.txt
+resultados_*_tmp.csv
