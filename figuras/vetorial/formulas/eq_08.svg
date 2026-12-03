@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="367.94pt" height="19.76pt" viewBox="0 0 367.94 19.76" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="374.24pt" height="19.76pt" viewBox="0 0 374.24 19.76" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-03T18:06:21.335594</dc:date>
+    <dc:date>2026-12-03T19:01:56.516985</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -22,14 +22,14 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 19.76 
-L 367.94 19.76 
-L 367.94 0 
+L 374.24 19.76 
+L 374.24 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="text_1">
-   <!-- $\mathrm{AMAT}=\mathrm{tempo\ de\ acerto}+\mathrm{taxa\ de\ faltas}\times\mathrm{penalidade\ de\ falta}$ -->
+   <!-- $\mathrm{AMAT}=\mathrm{tempo\ de\ acerto}+\mathrm{taxa\ de\ falhas}\times\mathrm{penalidade\ de\ falha}$ -->
    <g transform="translate(2.88 13.38) scale(0.14 -0.14)">
     <defs>
      <path id="STIXGeneral-Regular-24" d="M 4525 0 
@@ -523,6 +523,41 @@ Q 1344 115 1645 96
 L 1645 0 
 z
 " transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-4b" d="M 3117 0 
+L 1760 0 
+L 1760 96 
+Q 2042 128 2118 224 
+Q 2195 320 2195 653 
+L 2195 1920 
+Q 2195 2598 1722 2598 
+Q 1530 2598 1370 2508 
+Q 1210 2419 1005 2195 
+L 1005 653 
+Q 1005 320 1081 224 
+Q 1158 128 1440 96 
+L 1440 0 
+L 58 0 
+L 58 96 
+Q 333 134 400 224 
+Q 467 314 467 653 
+L 467 3667 
+Q 467 3872 406 3933 
+Q 346 3994 141 3994 
+Q 83 3994 64 3987 
+L 64 4090 
+L 237 4141 
+Q 730 4288 973 4371 
+L 1005 4352 
+L 1005 2406 
+Q 1229 2694 1446 2819 
+Q 1664 2944 1946 2944 
+Q 2733 2944 2733 1926 
+L 2733 653 
+Q 2733 320 2793 233 
+Q 2854 147 3117 96 
+L 3117 0 
+z
+" transform="scale(0.015625)"/>
      <path id="STIXGeneral-Regular-56" d="M 998 1926 
 L 1664 1523 
 Q 1984 1331 2105 1164 
@@ -665,27 +700,27 @@ z
     <use xlink:href="#STIXGeneral-Regular-49" transform="translate(1494.430862 0.703125)"/>
     <use xlink:href="#STIXGeneral-Regular-44" transform="translate(1527.730834 0.703125)"/>
     <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(1572.130798 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-57" transform="translate(1599.93077 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(1627.730743 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-56" transform="translate(1672.130706 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-99" transform="translate(1731.030669 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-53" transform="translate(1815.030608 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(1865.030563 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-51" transform="translate(1909.430526 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(1959.43048 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(2003.830444 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(2031.630416 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-47" transform="translate(2059.430389 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(2109.430343 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-47" transform="translate(2153.830306 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(2203.83026 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-47" transform="translate(2281.563224 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(2331.563178 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-49" transform="translate(2409.296141 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(2442.596114 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(2486.996077 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-57" transform="translate(2514.79605 0.703125)"/>
-    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(2542.596022 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b" transform="translate(1599.93077 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(1649.930724 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-56" transform="translate(1694.330688 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-99" transform="translate(1753.230651 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-53" transform="translate(1837.23059 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(1887.230544 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-51" transform="translate(1931.630508 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(1981.630462 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(2026.030425 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(2053.830398 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-47" transform="translate(2081.63037 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(2131.630325 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-47" transform="translate(2176.030288 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(2226.030242 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-47" transform="translate(2303.763206 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-48" transform="translate(2353.76316 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-49" transform="translate(2431.496123 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(2464.796096 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(2509.196059 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b" transform="translate(2536.996032 0.703125)"/>
+    <use xlink:href="#STIXGeneral-Regular-44" transform="translate(2586.995986 0.703125)"/>
    </g>
   </g>
  </g>
