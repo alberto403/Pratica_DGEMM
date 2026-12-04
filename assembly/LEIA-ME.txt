@@ -6,3 +6,4 @@ arquivos dgemm_*.c, com as mesmas flags do pipeline_dgemm2.ps1:
   dgemm_avx_O3.s         gcc -std=c11 -O3 -mavx2 -mfma -S dgemm_avx.c
   dgemm_unrolled_O3.s    gcc -std=c11 -O3 -mavx2 -mfma -S dgemm_unrolled.c
   dgemm_blocked_O3.s     gcc -std=c11 -O3 -mavx2 -mfma -S dgemm_blocked.c
+  dgemm_multicore_O3.s   gcc -std=c11 -O3 -mavx2 -mfma -fopenmp -DBLOCKSIZE=64 -S dgemm_multicore_bs.c

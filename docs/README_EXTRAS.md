@@ -19,6 +19,8 @@ Arquivos novos; **nao alteram** os programas nem os CSVs do pipeline original.
 .\testes_extras.ps1 -Fase n64        # so n = 896, 1024, 1088, 1152
 .\testes_extras.ps1 -Fase multicore  # so 1, 2, 4 e 8 threads
 .\testes_extras.ps1 -Fase n1k2k      # so n = 1024, 1088, 2048, 2112 (~40 min; -Reps 5 ~20 min)
+.\testes_extras.ps1 -Fase threads    # multicore_bs64: 1, 2, 4 e 8 threads x n = 960, 1984, 4032, 8000 (~30 min; -Reps 5 ~15 min)
+                                     # grava resultados_threads.csv e resumo_threads.csv (nao entra em 'todos')
 ```
 
 Compilacao manual de uma variante:

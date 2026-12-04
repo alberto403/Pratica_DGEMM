@@ -25,7 +25,7 @@ para que a diferença medida venha da técnica e não de outra coisa.
 | `naive` | `dgemm_naive.c`, **-O0, -O1, -O2 e -O3**, flags padrão |
 | `naive_isa` | `dgemm_naive.c`, só **-O3** com `-mavx2 -mfma`, **todos os tamanhos (até `n=8000`)** |
 | `avx`, `unrolled`, `blocked` | só **-O3**, **todos com as mesmas flags `-mavx2 -mfma`** |
-| `dgemm_multicore.c` | existe na pasta, mas **não entra no script** |
+| `dgemm_multicore.c` | existe na pasta, mas **não entra no script**; a versão multicore medida no relatório (Seção 6) é `dgemm_multicore_bs.c`, rodada por `testes_extras.ps1 -Fase threads` |
 
 ## Como o experimento isola o efeito de cada melhoria
 
@@ -123,7 +123,8 @@ Pratica_DGEMM/
 ├── resultados/                   # CSV usados no relatório
 │   ├── resultados_<nome>.csv         # tempos de execução (1 linha por repetição)
 │   ├── tempos_compilacao_<nome>.csv  # tempos de compilação
-│   └── resultados_extra*.csv, resumo_extra*.csv   # estudos complementares
+│   ├── resultados_extra*.csv, resumo_extra*.csv   # estudos complementares
+│   └── resultados_threads.csv, resumo_threads.csv # multicore: 1, 2, 4 e 8 threads (Seção 6 do relatório)
 └── docs/
     └── README_EXTRAS.md          # roteiro dos estudos complementares
 ```
@@ -321,6 +322,7 @@ Os arquivos CSV usados no relatório estão versionados em `resultados/`:
 | `tempos_compilacao_<nome>.csv` | tempos de compilação (`gcc -c`) por nível de otimização |
 | `resultados_extra.csv`, `resultados_extra_n64.csv` | estudos complementares: BLOCKSIZE de 16 a 256 e tamanhos próximos de 1024 e 2048 |
 | `resumo_extra.csv`, `resumo_extra_n64.csv` | resumo estatístico dos estudos complementares |
+| `resultados_threads.csv`, `resumo_threads.csv` | multicore (OpenMP, `dgemm_multicore_bs.c`, BLOCKSIZE 64): 1, 2, 4 e 8 threads em n = 960, 1984, 4032 e 8000, 10 repetições (Seção 6 do relatório); gerados por `.\testes_extras.ps1 -Fase threads` |
 
 Os estudos complementares usam `codigo/testes_extras.ps1` (descrito em `docs/README_EXTRAS.md`),
 o programa de medição `benchmark_n.c` e as variantes `dgemm_bloco.h`, `dgemm_blocked_bs.c`,
